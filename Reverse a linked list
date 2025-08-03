@@ -1,0 +1,17 @@
+class Solution {
+  public:
+    Node* reverseList(Node* head) {
+        Node* prv = NULL;
+        Node* curr = head;
+        Node* frwd = NULL;
+
+        while (curr != NULL) {
+            frwd = curr->next; 
+            curr->next = prv;   
+            prv = curr;         
+            curr = frwd;        
+        }
+
+        return prv;  
+    }
+};
